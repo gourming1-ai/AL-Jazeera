@@ -3,7 +3,7 @@
             <div class="wrap">
                 <div class="footer__haut">
                     <a class="wordmark wordmark--footer" href="<?= ROOT ?>">
-                        <span class="ph ph--mono" role="img" aria-label="Emplacement du monogramme AJ">AJ</span>
+                        <img class="monogramme" src="<?= ROOT ?>/public/img/site/monogramme-aj.svg" alt="" width="38" height="34" />
                         <span class="wordmark__txt">Maison Al Jazeera</span>
                     </a>
                     <nav class="footer__cols" aria-label="Pied de page">
@@ -20,8 +20,12 @@
                         </div>
                         <div>
                             <h2>Mon compte</h2>
-                            <a href="#">Se connecter</a>
-                            <a href="#">Créer un compte</a>
+                            <?php if (Session::utilisateur()): ?>
+                                <a href="<?= ROOT ?>/compte">Voir mon compte</a>
+                            <?php else: ?>
+                                <a href="<?= ROOT ?>/compte/connexion">Se connecter</a>
+                                <a href="<?= ROOT ?>/compte/inscription">Créer un compte</a>
+                            <?php endif; ?>
                         </div>
                     </nav>
                 </div>

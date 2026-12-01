@@ -1,6 +1,7 @@
 <?php
-// page active : "accueil", "parfums", "maison" ou "contact"
+// page active : "accueil", "parfums", "maison", "contact" ou "compte"
 $page = $page ?? '';
+$compte = Session::utilisateur();
 ?>
 <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
@@ -26,7 +27,7 @@ $page = $page ?? '';
             </nav>
 
             <a class="wordmark" href="<?= ROOT ?>" aria-label="Maison Al Jazeera, accueil">
-                <span class="ph ph--mono" role="img" aria-label="Emplacement du monogramme AJ">AJ</span>
+                <img class="monogramme" src="<?= ROOT ?>/public/img/site/monogramme-aj.svg" alt="" width="38" height="34" />
                 <span class="wordmark__txt">Maison Al Jazeera</span>
             </a>
 
@@ -35,9 +36,9 @@ $page = $page ?? '';
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
                     <span class="tool__label">Rechercher</span>
                 </a>
-                <a class="tool" href="#" aria-label="Mon compte">
+                <a class="tool" href="<?= ROOT ?>/compte" aria-label="<?= $compte ? 'Mon compte' : 'Se connecter' ?>">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.4 3.9-5.1 7-5.1s5.8 1.7 7 5.1"/></svg>
-                    <span class="tool__label">Compte</span>
+                    <span class="tool__label tool__pseudo"><?= $compte ? htmlspecialchars($compte['pseudo']) : 'Compte' ?></span>
                 </a>
             </div>
         </div>

@@ -117,11 +117,7 @@ svg { display: block; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--texte); }
 
 .wordmark { display: flex; align-items: center; gap: 14px; }
-.ph--mono {
-  width: 34px; height: 34px; padding: 0;
-  font-family: var(--serif); font-size: 15px; letter-spacing: .04em; text-transform: none;
-  color: var(--or);
-}
+.monogramme { display: block; width: auto; height: 34px; }
 .wordmark__txt {
   font-family: var(--serif); font-weight: 400;
   font-size: 19px; letter-spacing: .32em; text-transform: uppercase;
@@ -225,6 +221,8 @@ img.ph--produit, img.ph--fiche { display: block; width: 100%; object-fit: contai
 .ph--edito { min-height: clamp(420px, 48vw, 720px); background: var(--champagne); outline-color: #c9bba0; }
 /* la photo remplit sa moitié sans imposer sa propre hauteur au bloc */
 img.ph--edito { display: block; width: 100%; height: clamp(420px, 48vw, 720px); min-height: 100%; object-fit: cover; }
+.edito__mono { display: grid; place-items: center; min-height: clamp(420px, 48vw, 720px); background: var(--champagne); }
+.edito__mono img { width: min(48%, 340px); height: auto; }
 .edito__texte {
   align-self: center;
   padding: clamp(48px, 7vw, 120px);
@@ -265,18 +263,19 @@ img.ph--edito { display: block; width: 100%; height: clamp(420px, 48vw, 720px); 
   .burger[open] summary span:last-child { transform: translateY(-4px) rotate(-45deg); }
   .wordmark { gap: 10px; }
   .wordmark__txt { font-size: 13px; letter-spacing: .22em; }
-  .ph--mono { width: 28px; height: 28px; font-size: 13px; }
+  .monogramme { height: 28px; }
   .wordmark--footer .wordmark__txt { font-size: 14px; }
   .edito { grid-template-columns: 1fr; }
   .ph--edito { min-height: 360px; }
   img.ph--edito { height: 360px; min-height: 0; }
+  .edito__mono { min-height: 360px; }
   .piliers { grid-template-columns: 1fr; gap: 32px; }
   .footer__cols { grid-template-columns: repeat(2, 1fr); gap: 32px; }
 }
 
 @media (max-width: 560px) {
-  .wordmark .ph--mono { display: none; }
-  .wordmark--footer .ph--mono { display: grid; }
+  .wordmark .monogramme { display: none; }
+  .wordmark--footer .monogramme { display: block; }
   .familles { grid-template-columns: 1fr; }
   .familles a { padding: 22px 4px; }
   .produits { --bs-gutter-x: 12px; --bs-gutter-y: 40px; }
@@ -570,3 +569,19 @@ img.ph--large { display: block; width: calc(100% - 2 * var(--gutter)); object-fi
   img.ph--large { width: 100%; }
   .piliers--quatre { grid-template-columns: 1fr; }
 }
+
+/* =========================================================
+   Compte : connexion, inscription, déconnexion
+   ========================================================= */
+.compte { max-width: 480px; }
+.compte .compte__bouton { width: 100%; }
+.compte__info { margin-bottom: 24px; }
+.compte__lien { margin-top: 24px; text-align: center; font-size: 14px; color: var(--texte-2); }
+.compte__lien a { margin-left: 8px; color: var(--texte); border-bottom: 1px solid var(--texte); }
+.compte .details { margin-bottom: 32px; }
+.compte__sortie {
+  display: block; margin: 24px auto 0; padding: 4px 0; background: none; border: 0; border-bottom: 1px solid var(--texte);
+  font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+}
+.tool__pseudo { max-width: 12ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 1100px) { .tool__pseudo { display: none; } }

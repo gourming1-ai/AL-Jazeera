@@ -111,14 +111,19 @@ ob_start();
                         </ul>
                     <?php endif; ?>
 
-                    <?php if ($connecte): ?>
-                        <?php include ('views/parfums/formulaireAvis.php'); ?>
+                    <?php if ($user): ?>
+                        <div class="connexion">
+                            <p>Vous êtes connecté en tant que <?= htmlspecialchars($user['pseudo']) ?>. Le dépôt d'avis sera bientôt disponible.</p>
+                            <div class="liens liens--gauche">
+                                <a class="lien" href="<?= ROOT ?>/compte">Mon compte <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
                     <?php else: ?>
                         <div class="connexion">
                             <p>Connectez-vous pour donner votre avis. Vous reviendrez ensuite sur cette page.</p>
                             <div class="liens liens--gauche">
-                                <a class="btn" href="#">Se connecter <span aria-hidden="true">→</span></a>
-                                <a class="lien" href="#">Créer un compte <span aria-hidden="true">→</span></a>
+                                <a class="btn" href="<?= ROOT ?>/compte/connexion?retour=parfum/getParfumById/<?= $parfum['idParfum'] ?>">Se connecter <span aria-hidden="true">→</span></a>
+                                <a class="lien" href="<?= ROOT ?>/compte/inscription?retour=parfum/getParfumById/<?= $parfum['idParfum'] ?>">Créer un compte <span aria-hidden="true">→</span></a>
                             </div>
                         </div>
                     <?php endif; ?>

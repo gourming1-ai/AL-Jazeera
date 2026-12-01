@@ -39,8 +39,8 @@ class ParfumController
         if (count($avis) > 0) {
             $moyenne = array_sum(array_column($avis, 'note')) / count($avis);
         }
-        // à remplacer par la session (connexion du client)
-        $connecte = false;
+        // utilisateur connecté (null pour un visiteur)
+        $user = Session::utilisateur();
         // affichage de la fiche
         require_once "views/parfums/detail.php";
     }
