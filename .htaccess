@@ -1,0 +1,17 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Fichiers du dépôt interdits au navigateur
+RewriteRule (^|/)\. - [F]
+RewriteRule ^(database|AlJazeeraDebut)(/|$) - [F]
+RewriteRule (\.(md|sql|pdf|docx)|^mcd[^/]*\.png)$ - [F,NC]
+
+# Si le fichier demandé n'existe pas
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Si le dossier demandé n'existe pas
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Rediriger la requête vers le routeur MVC
+RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
