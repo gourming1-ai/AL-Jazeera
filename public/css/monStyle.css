@@ -172,14 +172,14 @@ svg { display: block; }
   margin: 22px auto 36px; max-width: 40ch;
   font-size: clamp(16px, 1.4vw, 19px); font-weight: 300; color: var(--texte-2);
 }
-/* Pour poser la vraie photo : remplacer le div par
-   <img class="ph--hero" src="..." alt=""> (la règle img.ph--hero s'applique). */
-.ph--hero {
-  position: absolute; inset: 0; z-index: -2;
-  place-items: end center; padding-bottom: 48px;
-  outline: 0;
+.ph--hero { position: absolute; inset: 0; z-index: -2; }
+img.ph--hero { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+/* écrans d'ordinateur peu hauts : texte resserré pour ne pas couvrir le flacon */
+@media (min-width: 861px) and (max-height: 820px) {
+  .hero .hero__text { padding-top: 40px; }
+  .hero .hero__titre { font-size: clamp(44px, 10vh, 80px); }
+  .hero .hero__sous { margin: 14px auto 24px; }
 }
-img.ph--hero { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; padding: 0; }
 
 /* ---------- Blocs ---------- */
 .bloc { padding: clamp(88px, 11vw, 160px) 0; }
@@ -223,6 +223,8 @@ img.ph--produit, img.ph--fiche { display: block; width: 100%; object-fit: contai
 /* Éditorial */
 .edito { display: grid; grid-template-columns: 1fr 1fr; background: var(--porcelaine); }
 .ph--edito { min-height: clamp(420px, 48vw, 720px); background: var(--champagne); outline-color: #c9bba0; }
+/* la photo remplit sa moitié sans imposer sa propre hauteur au bloc */
+img.ph--edito { display: block; width: 100%; height: clamp(420px, 48vw, 720px); min-height: 100%; object-fit: cover; }
 .edito__texte {
   align-self: center;
   padding: clamp(48px, 7vw, 120px);
@@ -267,6 +269,7 @@ img.ph--produit, img.ph--fiche { display: block; width: 100%; object-fit: contai
   .wordmark--footer .wordmark__txt { font-size: 14px; }
   .edito { grid-template-columns: 1fr; }
   .ph--edito { min-height: 360px; }
+  img.ph--edito { height: 360px; min-height: 0; }
   .piliers { grid-template-columns: 1fr; gap: 32px; }
   .footer__cols { grid-template-columns: repeat(2, 1fr); gap: 32px; }
 }
@@ -526,6 +529,7 @@ button { cursor: pointer; }
    La Maison
    ========================================================= */
 .ph--large { margin: 0 var(--gutter); height: clamp(320px, 44vw, 600px); }
+img.ph--large { display: block; width: calc(100% - 2 * var(--gutter)); object-fit: cover; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 96px); align-items: start; }
 .duo__texte p { color: var(--texte-2); font-weight: 300; font-size: 18px; }
 .duo__texte p + p { margin-top: 18px; }
@@ -563,5 +567,6 @@ button { cursor: pointer; }
 }
 @media (max-width: 560px) {
   .ph--large { margin: 0; }
+  img.ph--large { width: 100%; }
   .piliers--quatre { grid-template-columns: 1fr; }
 }
