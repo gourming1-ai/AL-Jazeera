@@ -53,10 +53,11 @@ Filtres (marque, famille, type d'eau, fragrance, contenance), tri par nom ou pri
 - Un parfum a au moins une fragrance ; l'application doit l'imposer.
 - Les fragrances d'un parfum devraient appartenir à sa famille ; l'application le contrôle.
 - La photo d'un parfum est facultative.
+- Page Contact : formulaire (nom, e-mail, message) vérifié côté serveur ; rien n'est envoyé ni enregistré, faute de table prévue.
 
 ### Contraintes techniques
 
-PHP natif en architecture MVC, front et back-office ; réécriture d'URL par `.htaccess` ; `public/` comme seule racine web ; interface avec Bootstrap, JavaScript possible ; base MySQL `parfumerie` ; mots de passe hachés avec `password_hash()`.
+PHP natif en architecture MVC, front et back-office ; réécriture d'URL par `.htaccess` ; arborescence `core/`, `controllers/`, `models/`, `views/`, `public/` avec `index.php` à la racine (elle remplace celle du cahier des charges) ; interface avec Bootstrap, JavaScript possible ; base MySQL `parfumerie` ; mots de passe hachés avec `password_hash()`.
 
 ### Hors périmètre
 
@@ -64,7 +65,6 @@ Panier et commande. L'ancienne maquette montrait une icône de panier, mais le s
 
 ### Questions ouvertes
 
-- Contenu et fonctionnement de la page Contact.
 - Choix du thème à faire valider par l'enseignant.
 
 ## Brand Commitments
@@ -74,18 +74,21 @@ Panier et commande. L'ancienne maquette montrait une icône de panier, mais le s
 - **Accroche :** « Plus qu'un parfum, une signature ».
 - **Logo :** monogramme A et J à empattements, tracé en or. Il est conservé.
 - **Valeurs :** élégance intemporelle (présentation sobre et raffinée, sans effet de mode), mixité, clarté, authenticité.
-- **Charte graphique, obligatoire en entier :**
-  - couleurs : beige crème en fond, or pour les titres et filets, brun foncé pour les boutons et les textes ;
-  - typographie : capitales serif espacées pour les titres, calligraphie cursive pour le nom de la maison ;
-  - style : marbre, soie et fleurs blanches en arrière-plan, boutons rectangulaires avec flèche.
-- **Ancienne maquette d'accueil :** l'équipe n'en est plus satisfaite. La mise en page est à refaire dans le cadre de la charte.
+- **Charte graphique (validée le 30 novembre 2026, remplace celle du cahier des charges) :**
+  - intention : épurée, dans l'esprit des grandes maisons de parfum, avec beaucoup d'espace ;
+  - couleurs : blanc en fond, porcelaine `#F6F4F0` pour les blocs, champagne `#ECE3D3` pour les boutons et survols, graphite `#1F1D1A` pour les textes, or `#A88A55` réservé au monogramme ;
+  - typographie : Cormorant Garamond fin pour les titres, Jost pour le texte, capitales espacées pour le nom de la maison et les étiquettes ; pas de calligraphie cursive ;
+  - style : marbre, soie et fleurs blanches réservés aux photos ; boutons rectangulaires avec flèche.
+- **Pages validées :** accueil, catalogue et fiche parfum.
 
 ## Evidence on Hand
 
-- `Cahier-des-charges-Maison-Al-Jazeera.pdf` : cahier des charges. Son menu et sa mention de la maquette d'accueil précèdent les décisions ci-dessus.
+- `Cahier-des-charges-Maison-Al-Jazeera.pdf` : cahier des charges. Son menu, sa charte graphique et sa mention de la maquette d'accueil précèdent les décisions ci-dessus.
+- `models/donneesFictives.php` : parfums, prix et avis de démonstration, tous fictifs.
 - `MLDR.docx`, `mcd_parfumerie (1).png`, `database/parfumerie.sql` : modèle et schéma des données.
-- Logo AJ : disponible hors du dépôt, fichier à ajouter.
-- Absents, à ne pas inventer comme réels : photos de parfums, catalogue de produits, prix, avis clients. Toute donnée de démonstration doit être identifiée comme fictive.
+- Logo AJ : `public/img/site/monogramme-aj.svg` (menu, pied de page et page La Maison).
+- `public/img/site/` : visuels du site et photos des 16 parfums de démonstration (flacons et marques inventés). Les photos envoyées depuis le back-office restent dans `public/img/`, hors git.
+- Absents, à ne pas inventer comme réels : photos de parfums réels, catalogue de produits, prix, avis clients. Toute donnée de démonstration doit être identifiée comme fictive.
 
 ## Product Principles
 

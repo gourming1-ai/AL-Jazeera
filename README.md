@@ -17,31 +17,46 @@ Application web PHP (architecture MVC) : catalogue multi-marques de parfums avec
 
 ## Installation
 
-1. Cloner le dépôt dans le dossier web du serveur :
+1. Cloner le dépôt dans le dossier web du serveur (`C:\wamp64\www` avec WAMP) :
    ```
-   git clone https://github.com/gourming1-ai/AL-Jazeera.git
+   git clone https://github.com/gourming1-ai/AL-Jazeera.git AlJazeeraDebut
    ```
 2. Créer la base de données en important le script (il crée la base `parfumerie`) :
    - via phpMyAdmin : onglet *Importer*, fichier `database/parfumerie.sql`
    - ou en ligne de commande : `mysql -u root -p < database/parfumerie.sql`
-3. Copier le modèle de configuration puis renseigner vos identifiants :
-   ```
-   cp config/config.example.php config/config.php
-   ```
-4. Vérifier que `mod_rewrite` est actif et que le site pointe sur le dossier `public/`.
-5. Ouvrir le site dans le navigateur.
+3. Vérifier dans `core/config.php` que `ROOT` correspond au nom du dossier, et renseigner les identifiants de la base. Ne pas commiter de vrai mot de passe.
+4. Vérifier que `mod_rewrite` est actif.
+5. Ouvrir `http://localhost/AlJazeeraDebut`. L'adresse `http://localhost/AlJazeeraDebut/test` vérifie la connexion à la base.
+
+L'accueil, le catalogue et les fiches utilisent pour l'instant des données fictives (`models/donneesFictives.php`).
+
+## Adresses
+
+Le routeur lit l'adresse sous la forme `/contrôleur/méthode/paramètre` :
+
+| Page | Adresse |
+|---|---|
+| Accueil | `/` |
+| Liste des parfums | `/parfum/getAllParfums` |
+| Fiche d'un parfum | `/parfum/getParfumById/2` |
+| La Maison | `/maison` |
+| Contact | `/contact` |
+| Mon compte | `/compte` |
+| Se connecter | `/compte/connexion` |
+| Créer un compte | `/compte/inscription` |
 
 ## Structure du dépôt
 
 ```
-app/
-  controllers/   contrôleurs (C)
-  models/        modèles et accès à la base (M)
-  views/         vues (V)
-public/          seule racine web : index.php, .htaccess, assets/, uploads/
-config/          config.example.php (modèle) ; config.php reste local
+index.php        point d'entrée : charge Autoload.php et lance le routeur
+Autoload.php     chargement automatique des classes
+.htaccess        réécriture d'URL
+core/            config.php, Database.php, Router.php
+controllers/     contrôleurs (C)
+models/          modèles et accès à la base (M)
+views/           vues (V) : includes/ (template commun), home/, parfums/
+public/          css/, js/, img/
 database/        parfumerie.sql
-docs/            cahier des charges, guides, cahier de recette
 ```
 
 ## Organisation de l'équipe
