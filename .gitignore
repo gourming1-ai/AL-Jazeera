@@ -1,9 +1,8 @@
-# Configuration locale (identifiants de la base) : ne jamais commiter
-config/config.php
+# La configuration est dans core/config.php : ne pas y commiter de vrai mot de passe
 
-# Images envoyées par les utilisateurs / l'admin
-public/uploads/*
-!public/uploads/.gitkeep
+# Images des parfums envoyées depuis le back-office
+public/img/*
+!public/img/.gitkeep
 
 # Fichiers d'éditeur et système
 .vscode/
